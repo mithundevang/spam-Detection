@@ -1,0 +1,58 @@
+{% extends 'detector/base.html' %}
+{% block title %}Register - Spam Detector{% endblock %}
+
+{% block content %}
+<div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(16px); padding: 55px; border-radius: 22px; width: 350px; text-align: center; animation: fadeIn 1.2s ease; margin-top: 50px;">
+
+    <h1 style="margin-bottom: 25px;">Register</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div style="margin-bottom: 20px; text-align: left;">
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username" placeholder="Enter username" required>
+        </div>
+
+        <!-- Email -->
+        <div style="margin-bottom: 20px; text-align: left;">
+            <label for="id_email">Email</label>
+            <input type="email" name="email" id="id_email" placeholder="Enter email" required>
+        </div>
+
+        <!-- Password1 -->
+        <div style="margin-bottom: 20px; text-align: left;">
+            <label for="id_password1">Password</label>
+            <input type="password" name="password1" id="id_password1" placeholder="Enter password" required>
+        </div>
+
+        <!-- Password2 -->
+        <div style="margin-bottom: 30px; text-align: left;">
+            <label for="id_password2">Confirm Password</label>
+            <input type="password" name="password2" id="id_password2" placeholder="Confirm password" required>
+        </div>
+
+        <button type="submit" style="padding: 12px 30px; background: linear-gradient(to right,#ff416c,#ff4b2b); border:none; color:#fff; border-radius: 30px; font-weight:bold; cursor:pointer; transition:0.3s;">
+            Register
+        </button>
+    </form>
+
+    <p style="margin-top: 15px;">Already have an account? <a href="{% url 'login' %}" style="color:#ff4b2b;">Login</a></p>
+</div>
+
+<style>
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+input:focus {
+    box-shadow: 0 0 8px rgba(255,75,43,0.7);
+}
+</style>
+{% endblock %}

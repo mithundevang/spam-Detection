@@ -1,0 +1,14 @@
+{% extends 'detector/base.html' %}
+{% block title %}Result - Spam Detector{% endblock %}
+
+{% block content %}
+<div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(16px); padding: 55px; border-radius: 22px; width: 500px; text-align: center; animation: fadeIn 1.2s ease;">
+    {% if result %}
+        <h1 style="margin-bottom: 15px; color:{% if result == 'Spam' %}#ff4b2b{% else %}#00ff7f{% endif %};">
+            Your message is {{ result }}
+        </h1>
+        <p style="margin-bottom: 20px;">Your email/message has been analyzed successfully.</p>
+        <a href="{% url 'detect' %}" style="padding: 14px 36px; background: linear-gradient(to right,#ff416c,#ff4b2b); color:#fff; border-radius:30px; text-decoration:none; font-weight:bold; transition:0.3s;">Check Another</a>
+    {% endif %}
+</div>
+{% endblock %}
